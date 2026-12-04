@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarika R | Backend and applied AI</title>
+  <meta name="description" content="Sarika R, final-year computer science student. Backend and applied AI: RAG apps, APIs, storage and containers.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%239DB39A'/%3E%3Ctext x='16' y='22.5' font-size='20' font-family='Georgia' font-weight='700' text-anchor='middle' fill='%231C2724'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" data-spring="0.6">Sarika R</a>
+  <nav aria-label="Main">
+    <a href="#work" data-spring="0.8">Work</a>
+    <a href="#research" data-spring="0.8">Research</a>
+    <a href="#contact" data-spring="0.8">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <h1 aria-label="Sarika">
+      <span aria-hidden="true" class="ltr" data-spring="1" data-letter>S</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>a</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>r</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>i</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>k</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>a</span>
+    </h1>
+    <p class="lede">Final-year computer science student in Hosur. I build the backend side of AI apps: retrieval, APIs, storage, and the containers they ship in.</p>
+    <p class="hero-links">
+      <a class="btn" href="#work" data-spring="0.7">See the copilot</a>
+      <a class="btn quiet" href="#research" data-spring="0.7">Read the research</a>
+    </p>
+  </section>
+
+  <section class="work" id="work">
+    <h2>Something I built</h2>
+
+    <article class="project">
+      <div class="project-intro">
+        <h3>Industrial Maintenance Copilot</h3>
+        <p>A chatbot that answers equipment maintenance questions and shows which manual each answer came from. It reads 20 technical manuals, split into about 2,000 chunks, and a small agent decides whether to search the manuals, check sensor readings for anything abnormal, or open a maintenance ticket.</p>
+        <p>I tested retrieval on a 50-question set, trained an Isolation Forest on 10,000 simulated sensor readings, and wrapped the whole thing in a FastAPI service with 12 Pytest tests.</p>
+        <p class="stack">Python, LangChain, LangGraph, ChromaDB, Sentence-Transformers, Ollama, FastAPI, Streamlit, Scikit-learn, Docker</p>
+      </div>
+
+      <div class="trace">
+        <h4>Follow one request</h4>
+        <p class="trace-note">The question is made up to show the flow. The steps are how the app handles any question.</p>
+
+        <ol class="steps">
+          <li>
+            <button class="step-btn" aria-expanded="true" aria-controls="s1">The question</button>
+            <div class="step-body" id="s1">
+              <p class="q">"Pump P-204 is running hot and vibrating. What should I check first?"</p>
+              <p>It arrives at a FastAPI endpoint as plain text.</p>
+            </div>
+          </li>
+          <li>
+            <button class="step-btn" aria-expanded="false" aria-controls="s2">Finding the right pages</button>
+            <div class="step-body" id="s2" hidden>
+              <p>Sentence-Transformers turns the question into a vector. ChromaDB returns the 4 closest chunks out of roughly 2,000, each tagged with the manual it came from.</p>
+            </div>
+          </li>
+          <li>
+            <button class="step-btn" aria-expanded="false" aria-controls="s3">Choosing a tool</button>
+            <div class="step-body" id="s3" hidden>
+              <p>A LangGraph agent picks from three tools: document search, the anomaly detector, or the ticket creator. Prompt templates and guardrails keep it inside those three.</p>
+            </div>
+          </li>
+          <li>
+            <button class="step-btn" aria-expanded="false" aria-controls="s4">The answer</button>
+            <div class="step-body" id="s4" hidden>
+              <p>A local model running on Ollama writes the answer from the retrieved chunks and cites the manuals, so a technician can open the source and check it.</p>
+            </div>
+          </li>
+          <li>
+            <button class="step-btn" aria-expanded="false" aria-controls="s5">Where it runs</button>
+            <div class="step-body" id="s5" hidden>
+              <p>Two Docker services: the FastAPI backend and the Streamlit screen in front of it. Twelve Pytest tests cover the API.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </article>
+  </section>
+
+  <section class="research" id="research">
+    <div class="research-head">
+      <h2>Research</h2>
+      <p class="venue">Presented at ICAAN 2025 and ICAVCNS</p>
+    </div>
+
+    <article class="paper">
+      <h3>Phishing Website Detection using Random Forest: A Comparative Machine Learning Approach</h3>
+
+      <div class="paper-cols">
+        <div>
+          <h4>In plain English</h4>
+          <p>Phishing sites copy real login pages to steal passwords. This paper trains a Random Forest model to tell phishing sites from genuine ones, and compares it with other machine learning approaches.</p>
+        </div>
+        <div>
+          <h4>How it works</h4>
+          <p>Each website is described by measurable features. Classifiers learn from labelled examples, then each one is tested on sites it has not seen.</p>
+        </div>
+        <div>
+          <h4>Why it matters</h4>
+          <p>A model that learns from how a site looks can flag pages that no blocklist has seen yet.</p>
+        </div>
+      </div>
+
+      <p class="also">Also published: <a href="https://zenodo.org/records/15650056" data-spring="0.5">Revolutionizing TB Treatment with AI: Herbal and Chemical Synergies</a>, International Journal of Management, Engineering and Technology, 2025.</p>
+    </article>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <h2>Say hello</h2>
+  <p class="contact-lines">
+    <a href="mailto:your-email@example.com" data-spring="0.6">your-email@example.com</a>
+    <a href="https://github.com/Sarika1205" data-spring="0.6">github.com/Sarika1205</a>
+    <a href="https://www.linkedin.com/in/your-linkedin" data-spring="0.6">linkedin.com/in/your-linkedin</a>
+  </p>
+  <p class="small">Saranathan College of Engineering, Trichy. Currently learning Spring Boot and React.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
