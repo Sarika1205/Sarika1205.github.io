@@ -1,132 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sarika R | Backend and applied AI</title>
-  <meta name="description" content="Sarika R, final-year computer science student. Backend and applied AI: RAG apps, APIs, storage and containers.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%239DB39A'/%3E%3Ctext x='16' y='22.5' font-size='20' font-family='Georgia' font-weight='700' text-anchor='middle' fill='%231C2724'%3ES%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sarika R</title>
+  <meta name="description" content="Sarika R — things I've built, papers I've written and the road so far." />
+  <meta name="theme-color" content="#f1edff" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Modak&family=Fredoka:wght@400;500;600;700&family=Gochi+Hand&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="cursor" aria-hidden="true"><span class="cursor__blob"></span><span class="cursor__dot"></span></div>
 
-<header class="top">
-  <a class="mark" href="#top" data-spring="0.6">Sarika R</a>
-  <nav aria-label="Main">
-    <a href="#work" data-spring="0.8">Work</a>
-    <a href="#research" data-spring="0.8">Research</a>
-    <a href="#contact" data-spring="0.8">Contact</a>
-  </nav>
-</header>
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="Back to top">S</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#journey">Journey</a>
+      <a href="#hi">Say hi</a>
+    </nav>
+    <a class="nav__resume" id="resumeBtn" target="_blank" rel="noopener">Resume <span>↗</span></a>
+  </header>
 
-<main id="top">
-
-  <section class="hero">
-    <h1 aria-label="Sarika">
-      <span aria-hidden="true" class="ltr" data-spring="1" data-letter>S</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>a</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>r</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>i</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>k</span><span aria-hidden="true" class="ltr" data-spring="1" data-letter>a</span>
-    </h1>
-    <p class="lede">Final-year computer science student in Hosur. I build the backend side of AI apps: retrieval, APIs, storage, and the containers they ship in.</p>
-    <p class="hero-links">
-      <a class="btn" href="#work" data-spring="0.7">See the copilot</a>
-      <a class="btn quiet" href="#research" data-spring="0.7">Read the research</a>
-    </p>
-  </section>
-
-  <section class="work" id="work">
-    <h2>Something I built</h2>
-
-    <article class="project">
-      <div class="project-intro">
-        <h3>Industrial Maintenance Copilot</h3>
-        <p>A chatbot that answers equipment maintenance questions and shows which manual each answer came from. It reads 20 technical manuals, split into about 2,000 chunks, and a small agent decides whether to search the manuals, check sensor readings for anything abnormal, or open a maintenance ticket.</p>
-        <p>I tested retrieval on a 50-question set, trained an Isolation Forest on 10,000 simulated sensor readings, and wrapped the whole thing in a FastAPI service with 12 Pytest tests.</p>
-        <p class="stack">Python, LangChain, LangGraph, ChromaDB, Sentence-Transformers, Ollama, FastAPI, Streamlit, Scikit-learn, Docker</p>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="bubbles" class="hero__bubbles" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="hero__hi hand">hi, I'm</p>
+        <h1 class="hero__name" aria-label="Sarika R"><span class="ltr" style="--c:#ffb3cf">S</span><span class="ltr" style="--c:#fbb1dc">a</span><span class="ltr" style="--c:#f2b0e9">r</span><span class="ltr" style="--c:#e6b1f4">i</span><span class="ltr" style="--c:#d9b3fc">k</span><span class="ltr" style="--c:#ccb5ff">a</span><span class="gap"></span><span class="ltr" style="--c:#bdb8ff">R</span></h1>
+        <p class="hero__poke hand">poke the letters · pop the bubbles</p>
       </div>
+      <a href="#projects" class="hero__down hand">see what I made <span>↓</span></a>
+    </section>
 
-      <div class="trace">
-        <h4>Follow one request</h4>
-        <p class="trace-note">The question is made up to show the flow. The steps are how the app handles any question.</p>
-
-        <ol class="steps">
-          <li>
-            <button class="step-btn" aria-expanded="true" aria-controls="s1">The question</button>
-            <div class="step-body" id="s1">
-              <p class="q">"Pump P-204 is running hot and vibrating. What should I check first?"</p>
-              <p>It arrives at a FastAPI endpoint as plain text.</p>
-            </div>
-          </li>
-          <li>
-            <button class="step-btn" aria-expanded="false" aria-controls="s2">Finding the right pages</button>
-            <div class="step-body" id="s2" hidden>
-              <p>Sentence-Transformers turns the question into a vector. ChromaDB returns the 4 closest chunks out of roughly 2,000, each tagged with the manual it came from.</p>
-            </div>
-          </li>
-          <li>
-            <button class="step-btn" aria-expanded="false" aria-controls="s3">Choosing a tool</button>
-            <div class="step-body" id="s3" hidden>
-              <p>A LangGraph agent picks from three tools: document search, the anomaly detector, or the ticket creator. Prompt templates and guardrails keep it inside those three.</p>
-            </div>
-          </li>
-          <li>
-            <button class="step-btn" aria-expanded="false" aria-controls="s4">The answer</button>
-            <div class="step-body" id="s4" hidden>
-              <p>A local model running on Ollama writes the answer from the retrieved chunks and cites the manuals, so a technician can open the source and check it.</p>
-            </div>
-          </li>
-          <li>
-            <button class="step-btn" aria-expanded="false" aria-controls="s5">Where it runs</button>
-            <div class="step-body" id="s5" hidden>
-              <p>Two Docker services: the FastAPI backend and the Streamlit screen in front of it. Twelve Pytest tests cover the API.</p>
-            </div>
-          </li>
-        </ol>
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <div class="head">
+        <h2 class="title">Things I made</h2>
+        <p class="hand sub"><span class="only-drag">drag them around · </span>tap one to open it up</p>
       </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="research" id="research">
+      <div class="head">
+        <h2 class="title title--light">Papers I wrote</h2>
+        <p class="hand sub sub--light">yes, actual research. with references and everything.</p>
+      </div>
+      <div class="desk">
+        <div class="stack" data-stamp="published"><article class="sheet">
+          <div class="sheet__stamp"><span>Published</span><small>IJMET · 2025</small></div>
+          <p class="sheet__meta type">Journal paper · Int. Journal of Management, Engineering &amp; Technology · Vol 2, Issue 2 · pp. 102–113</p>
+          <h3>Revolutionizing TB Treatment with AI: Herbal and Chemical Synergies</h3>
+          <div class="sheet__plain">
+            <span class="hand">in short</span>
+            <p>Uses AI to predict which <b>herbal + chemical drug combinations</b> could work together against TB, narrowing down what's worth testing in the lab.</p>
+          </div>
+          <a class="sheet__btn" id="tbLink" target="_blank" rel="noopener">Read the paper ↗</a>
+        </article></div>
+
+        <div class="stack" data-stamp="progress"><article class="sheet">
+          <div class="sheet__stamp sheet__stamp--wip"><span>In progress</span><small>stay tuned</small></div>
+          <p class="sheet__meta type">Conference paper · ICAAN 2025 &amp; ICAVCNS · Machine learning · Cyber security</p>
+          <h3>Phishing Website Detection using Random Forest: A Comparative ML Approach</h3>
+          <div class="sheet__plain">
+            <span class="hand">in short</span>
+            <p>A <b>Random Forest</b> model that spots phishing sites from their features, compared against other ML classifiers, so new fake pages get caught before anyone reports them.</p>
+          </div>
+          <span class="sheet__btn sheet__btn--off">Paper coming soon ✍️</span>
+        </article></div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="journey" id="journey">
+      <div class="journey__pin">
+        <div class="head">
+          <h2 class="title">The road so far</h2>
+          <p class="hand sub">scroll to take a drive</p>
+        </div>
+        <div class="road" id="road"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="wins" id="wins">
+      <div class="head">
+        <h2 class="title">Achievements unlocked</h2>
+        <p class="hand sub"><span class="only-drag">hover</span><span class="only-touch">tap</span> a medal to give it a swing</p>
+      </div>
+      <div class="medals" id="medals"></div>
+    </section>
+
+    <!-- SAY HI -->
+    <section class="hi" id="hi">
+      <h2 class="hi__big">Say hi!</h2>
+      <p class="hand hi__sub">I reply faster than my code compiles</p>
+      <button class="hi__email" id="copyEmail"><span>sarikarajendran54@gmail.com</span><i>click to copy</i></button>
+      <div class="hi__links">
+        <a href="https://github.com/Sarika1205" target="_blank" rel="noopener" style="--c:var(--lilac)">GitHub</a>
+        <a href="https://linkedin.com/in/sarika-r-b60b432a3" target="_blank" rel="noopener" style="--c:var(--sky)">LinkedIn</a>
+        <a href="https://x.com/SarikaR1205" target="_blank" rel="noopener" style="--c:var(--pink)">X / Twitter</a>
+      </div>
+      <footer class="foot hand">made with 🫧 by Sarika · Hosur, India</footer>
+    </section>
+  </main>
+
+  <!-- PROJECT STORY MODAL -->
+  <div class="modal" id="modal" aria-hidden="true" data-lenis-prevent>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal__close" data-close aria-label="Close">×</button>
+      <div class="modal__hero" id="mArt"></div>
+      <h3 id="mTitle"></h3>
+      <p class="modal__one hand" id="mOne"></p>
+      <div class="steps">
+        <div class="step"><span class="step__n">1</span><div><b>The problem</b><p id="mProblem"></p></div></div>
+        <div class="step"><span class="step__n">2</span><div><b>What I built</b><p id="mBuilt"></p></div></div>
+        <div class="step"><span class="step__n">3</span><div><b>What happened</b><p id="mResult"></p></div></div>
+      </div>
+      <details class="modal__tech"><summary>nerdy details (tools I used)</summary><div class="chips" id="mTech"></div></details>
+      <div class="links" id="mLinks"></div>
     </article>
-  </section>
+  </div>
 
-  <section class="research" id="research">
-    <div class="research-head">
-      <h2>Research</h2>
-      <p class="venue">Presented at ICAAN 2025 and ICAVCNS</p>
-    </div>
+  <div class="toast" role="status" aria-live="polite"></div>
 
-    <article class="paper">
-      <h3>Phishing Website Detection using Random Forest: A Comparative Machine Learning Approach</h3>
-
-      <div class="paper-cols">
-        <div>
-          <h4>In plain English</h4>
-          <p>Phishing sites copy real login pages to steal passwords. This paper trains a Random Forest model to tell phishing sites from genuine ones, and compares it with other machine learning approaches.</p>
-        </div>
-        <div>
-          <h4>How it works</h4>
-          <p>Each website is described by measurable features. Classifiers learn from labelled examples, then each one is tested on sites it has not seen.</p>
-        </div>
-        <div>
-          <h4>Why it matters</h4>
-          <p>A model that learns from how a site looks can flag pages that no blocklist has seen yet.</p>
-        </div>
-      </div>
-
-      <p class="also">Also published: <a href="https://zenodo.org/records/15650056" data-spring="0.5">Revolutionizing TB Treatment with AI: Herbal and Chemical Synergies</a>, International Journal of Management, Engineering and Technology, 2025.</p>
-    </article>
-  </section>
-
-</main>
-
-<footer id="contact">
-  <h2>Say hello</h2>
-  <p class="contact-lines">
-    <a href="mailto:your-email@example.com" data-spring="0.6">your-email@example.com</a>
-    <a href="https://github.com/Sarika1205" data-spring="0.6">github.com/Sarika1205</a>
-    <a href="https://www.linkedin.com/in/your-linkedin" data-spring="0.6">linkedin.com/in/your-linkedin</a>
-  </p>
-  <p class="small">Saranathan College of Engineering, Trichy. Currently learning Spring Boot and React.</p>
-</footer>
-
-<script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
