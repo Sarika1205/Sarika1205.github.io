@@ -108,7 +108,7 @@
       link: "",
     },
     {
-      demo: "", art: "factory", c: "var(--peach)",
+      demo: "https://industrial-copilot-sarika.vercel.app", art: "factory", c: "var(--peach)",
       name: "Factory Helper Bot",
       one: "An assistant for engineers fixing machines",
       problem: "When a machine starts acting up, engineers have to dig through thick manuals and stare at sensor readings to work out what's wrong.",
