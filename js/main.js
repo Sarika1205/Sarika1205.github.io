@@ -98,7 +98,7 @@
       link: "https://github.com/Sarika1205/StegoVault",
     },
     {
-      demo: "", art: "storage", c: "var(--sky)",
+      demo: "https://cloudvault-sarika.vercel.app", art: "storage", c: "var(--sky)",
       name: "CloudVault",
       one: "Cloud storage that never saves the same piece twice",
       problem: "People upload the same files (or slightly edited copies) again and again, and every copy eats up storage space.",
