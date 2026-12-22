@@ -4,7 +4,7 @@
   // Paste the public link to the TB paper here (journal page or PDF).
   const TB_PAPER_URL = "https://zenodo.org/records/15650056";
   // Paste your resume link here (a PDF in the repo like "assets/Sarika_R_Resume.pdf", or a Google Drive link).
-  const RESUME_URL = "";
+  const RESUME_URL = "https://drive.google.com/file/d/1Y-bDNzUbNbIXDsB_zVCYBUkqowqoSNbz/view?usp=sharing";
   /* ================================= */
 
   const $ = (s, c = document) => c.querySelector(s);
