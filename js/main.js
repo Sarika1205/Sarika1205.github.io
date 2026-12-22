@@ -2,7 +2,7 @@
 (() => {
   /* ============ EDIT ME ============ */
   // Paste the public link to the TB paper here (journal page or PDF).
-  const TB_PAPER_URL = "";
+  const TB_PAPER_URL = "https://zenodo.org/records/15650056";
   // Paste your resume link here (a PDF in the repo like "assets/Sarika_R_Resume.pdf", or a Google Drive link).
   const RESUME_URL = "";
   /* ================================= */
@@ -29,7 +29,7 @@
       <div class="row"><span class="lbl">cat_v2.jpg</span><i class="k a dup">A</i><i class="k b dup">B</i><i class="k d">D</i></div>
       <div class="arrow">↓ repeats skipped, only new pieces saved</div>
       <div class="cloud"><span>☁️</span><i class="k a">A</i><i class="k b">B</i><i class="k c">C</i><i class="k d">D</i></div>
-      <div class="save">40% less space</div></div>`,
+      <div class="save">less space used</div></div>`,
     factory: `<div class="sc sc-fac">
       <div class="dash"><header>⚙️ Pump P-204 <span class="warn">⚠ overheating</span></header>
         <svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,30 25,28 50,31 75,27 100,29 120,26 135,8 150,4 165,10 180,7 200,9" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/><line x1="0" y1="18" x2="200" y2="18" stroke="#2e1f3e" stroke-dasharray="4 4" stroke-width="1.5" opacity=".4"/></svg>
@@ -42,32 +42,70 @@
       <div class="pipe"><i></i><i></i><i></i></div>
       <div class="down">↓</div>
       <div class="stock">📦 Stock <s>50</s> → 47 <em>✓ in sync</em></div></div>`,
+    stego: `<div class="sc sc-tiles">
+      <div class="t">🔑 password + 💬 "meet at 5"</div>
+      <div class="down">↓ locked with AES-GCM</div>
+      <div class="t big">🖼️ beach.png <em>looks the same</em></div>
+      <div class="pill">hidden in the pixels</div></div>`,
+    india: `<div class="sc sc-tiles">
+      <div class="t">📍 Your street, any city in India</div>
+      <div class="t">🌫️ Air: from official monitors + 48-h forecast</div>
+      <div class="t">🔊 Noise: modelled from phone recordings <em>± range</em></div>
+      <div class="pill">"not enough data" when unsure</div></div>`,
+    family: `<div class="sc sc-tiles">
+      <div class="t">📄 Passport <em>expires in 40 days</em></div>
+      <div class="t">🏠 House papers ↔ 🏦 Home loan</div>
+      <div class="t">🚗 Insurance <em class="no">missing</em></div>
+      <div class="pill">one family map of documents</div></div>`,
+    pet: `<div class="sc sc-chat">
+      <div class="b u">How is my dog doing today?</div>
+      <div class="b bot">Walked less than her usual. Eating normally. <span class="cite">📈 vs her own baseline</span></div></div>`,
+    elder: `<div class="sc sc-tiles">
+      <div class="t">🚶 Steps this week <em class="no">much lower than usual</em></div>
+      <div class="t">😴 Sleep <em>normal</em></div>
+      <div class="pill">💬 "Maybe call Grandma today?"</div></div>`,
+    links: `<div class="sc sc-tiles">
+      <div class="t">🔗 example.com → 42 links found</div>
+      <div class="t">✅ 38 working <em class="no">4 broken</em></div>
+      <div class="pill">Link health score: 82/100</div></div>`,
   };
-  const linksHTML = (p) => `<a class="gh" href="${p.link}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub">${GH_ICON}</a>`
+  const linksHTML = (p) => (p.link ? `<a class="gh" href="${p.link}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub">${GH_ICON}</a>` : "")
     + (p.demo ? `<a class="demo" href="${p.demo}" target="_blank" rel="noopener"><span class="dot"></span>Live demo</a>`
               : `<button class="demo soon" type="button" data-soon><span class="dot"></span>Live demo</button>`);
 
   /* ================= DATA: top projects only ================= */
   const projects = [
     {
-      art: "support", c: "var(--pink)", star: true, demo: "",
-      name: "SupportIQ",
-      one: "A help-desk bot that never makes things up",
-      problem: "AI chatbots sometimes invent answers with total confidence. That's a big problem when a customer asks something like \"can I get a refund?\"",
-      built: "A support assistant that first searches the company's real documents, and only answers if it finds something that actually matches. Every answer points to the exact page it came from. If it can't find anything, it politely says \"I don't know\".",
-      result: "It found the right document 93% of the time, and said \"I don't know\" to 100% of the questions it shouldn't answer.",
-      tech: ["Python", "FastAPI", "ChromaDB", "Redis", "PostgreSQL", "OpenAI / Ollama", "Docker"],
-      link: "https://github.com/Sarika1205/SupportIQ",
+      art: "india", c: "var(--mint)", star: true,
+      demo: "https://deci-breath.vercel.app",
+      name: "Deci-Breath",
+      one: "Air and noise maps for all of India, honest about what it doesn't know",
+      problem: "Noise is barely measured in Indian cities, and air-quality data is spread across many sites. A map that looks confident can still be wrong.",
+      built: "A web app where anyone can look up the air and noise around an address. Air comes from official monitors plus a 48-hour forecast. Noise is modelled from phone recordings, and every value comes with an uncertainty range. It also suggests quieter walking routes and works in English, Hindi, Tamil and Kannada.",
+      result: "It's live for all of India. Where there are too few recordings it says \"not enough data\" instead of guessing. Over 550 automated tests run on every change.",
+      tech: ["Python", "FastAPI", "PostgreSQL + PostGIS", "Gaussian processes", "React", "TypeScript", "MapLibre", "Docker", "GitHub Actions"],
+      link: "https://github.com/Sarika1205/Deci-Breath",
+    },
+    {
+      art: "stego", c: "var(--lilac)",
+      demo: "https://sarika1205.github.io/StegoVault/",
+      name: "StegoVault",
+      one: "Hides a secret message inside a picture",
+      problem: "Sending something private? Encryption hides what you said, but everyone can still see that you're hiding something.",
+      built: "A tool that locks your message with a password (scrypt + HKDF + AES-GCM) and then hides it inside the pixels of an image, so the picture looks unchanged. It runs fully in the browser, so nothing is uploaded. A Python version does the same, and the two are checked against each other.",
+      result: "Works end to end in the browser. 300+ automated tests across TypeScript and Python.",
+      tech: ["TypeScript", "Python", "Web Crypto", "AES-GCM", "scrypt", "GitHub Actions"],
+      link: "https://github.com/Sarika1205/StegoVault",
     },
     {
       demo: "", art: "storage", c: "var(--sky)",
-      name: "Smart Cloud Storage",
-      one: "Stops storing the same file twice",
+      name: "CloudVault",
+      one: "Cloud storage that never saves the same piece twice",
       problem: "People upload the same files (or slightly edited copies) again and again, and every copy eats up storage space.",
-      built: "A storage system that cuts every file into pieces, gives each piece a unique fingerprint, and only saves the pieces it hasn't seen before. A new version of a file only stores the parts that changed.",
-      result: "In tests with files that shared most of their content, it used 40% less storage.",
-      tech: ["Python", "Flask", "PostgreSQL", "MinIO (S3)", "SHA-256", "Docker"],
-      link: "https://github.com/Sarika1205/CodeAlpha_CloudFileDeduplicationSystem",
+      built: "A cloud drive that cuts files into pieces at natural boundaries (Rabin chunking, written in C), fingerprints each piece and stores only new ones. Every user's pieces are encrypted with their own key. It has sharing links, versions, trash, two-factor login and a duplicate-photo finder.",
+      result: "Editing a file stores only the parts that changed. 85 automated tests. Repo is private for now.",
+      tech: ["Python", "Flask", "C", "PostgreSQL", "S3 storage", "AES-GCM", "React", "Docker"],
+      link: "",
     },
     {
       demo: "", art: "factory", c: "var(--peach)",
@@ -75,19 +113,51 @@
       one: "An assistant for engineers fixing machines",
       problem: "When a machine starts acting up, engineers have to dig through thick manuals and stare at sensor readings to work out what's wrong.",
       built: "An assistant that has read 20 technical manuals. Ask it a question and it finds the right page, checks the sensor data for anything unusual, and drafts a repair ticket. It runs completely offline, so factory data stays private.",
-      result: "Answers come with links to the exact manual they came from, and a human always confirms before a ticket is created.",
+      result: "In its own test set, the right manual page was in the top 4 results 96% of the time. A human always confirms before a ticket is created.",
       tech: ["LangGraph", "LangChain", "FastAPI", "ChromaDB", "Ollama", "Isolation Forest", "Streamlit"],
       link: "https://github.com/Sarika1205/Industrial_Copilot",
     },
     {
-      demo: "", art: "events", c: "var(--lilac)",
-      name: "EventFlow",
-      one: "The behind-the-scenes engine of an online store",
-      problem: "When lots of orders come in at the same time, stock counts can get messed up and items get oversold.",
-      built: "A backend where every new order drops a message into a queue, and a separate worker picks the messages up one by one and updates the stock. Admins, managers and staff each log in and see only what they're allowed to.",
-      result: "Orders and stock stay in sync, even when many orders arrive at once.",
-      tech: ["Java 21", "Spring Boot", "Apache Kafka", "PostgreSQL", "JWT", "Docker"],
-      link: "https://github.com/Sarika1205/EventFlow-Enterprise-Platform",
+      demo: "", art: "family", c: "var(--butter)",
+      name: "VelliFam",
+      one: "A guardian for a family's important documents",
+      problem: "Families lose track of passports, policies, loans and house papers, and only find out something expired when they need it.",
+      built: "An app that reads uploaded documents (OCR), works out what each one is, and links people, documents and assets into one family map, so it can flag what's missing or expiring. Each family's data is kept separate and files are encrypted.",
+      result: "Tests run on every change. The live version is coming soon.",
+      tech: ["Java 21", "Spring Boot", "FastAPI", "Tesseract OCR", "PostgreSQL", "React", "TypeScript"],
+      link: "https://github.com/Sarika1205/VelliFam",
+    },
+    {
+      art: "pet", c: "var(--pink)",
+      demo: "https://petos-amber.vercel.app",
+      name: "PetOS",
+      one: "A daily health check-in for your pet",
+      problem: "Pets can't tell you when something is off, and small changes are easy to miss.",
+      built: "An app that compares a pet's activity, food and symptoms with its own normal pattern, and gives a short daily summary. It has an assistant that answers in English, Tamil or Hindi and shows where each answer came from.",
+      result: "Try the demo mode online.",
+      tech: ["JavaScript", "Python", "HTML/CSS"],
+      link: "https://github.com/Sarika1205/PetOS",
+    },
+    {
+      demo: "", art: "elder", c: "var(--sky)",
+      name: "AI LifeOS",
+      one: "Notices when an elderly person's routine changes",
+      problem: "Older people living alone may slowly change routine (less walking, worse sleep), and family notices too late.",
+      built: "A privacy-first app that learns a person's own normal routine and flags lasting changes, with what changed and how sure it is. It asks family or a caregiver to check in. It never diagnoses.",
+      result: "The API is live; the web app is coming soon.",
+      tech: ["FastAPI", "SQLAlchemy", "Isolation Forest", "React", "TypeScript"],
+      link: "https://github.com/Sarika1205/ai-lifeos",
+    },
+    {
+      art: "links", c: "var(--peach)",
+      demo: "https://link-analysis-fastapi.onrender.com",
+      name: "Link Analysis API",
+      one: "Checks every link on a web page",
+      problem: "Broken and insecure links hurt a website's users and its search ranking.",
+      built: "A fast API that collects every link on a page, sorts them (internal, external, email…), checks which ones work at the same time, and gives the page a link health score.",
+      result: "Live on Render (the first load can take a minute to wake up).",
+      tech: ["Python", "FastAPI", "httpx", "async"],
+      link: "https://github.com/Sarika1205/link-analysis-fastapi",
     },
   ];
 
@@ -102,7 +172,8 @@
   ];
 
   const medals = [
-    { e: "☁️", tag: "AWS", t: "AWS Certified AI Practitioner", s: "Amazon Web Services · 2026", c: "#a6d6ff", r1: "#ff9f43", r2: "#232f3e" },
+    { e: "☁️", tag: "AWS", t: "AWS Certified Cloud Practitioner", s: "Amazon Web Services", c: "#a6d6ff", r1: "#ff9f43", r2: "#232f3e" },
+    { e: "🤖", tag: "AWS", t: "AWS Certified AI Practitioner", s: "Amazon Web Services · 2026", c: "#cdb6ff", r1: "#ff9f43", r2: "#232f3e" },
     { e: "☕", tag: "ELITE", t: "Programming in Java, Elite + Silver", s: "NPTEL · IIT Kharagpur", c: "#ffc49b", r1: "#cdb6ff", r2: "#ffb3cf" },
     { e: "🗄️", tag: "ORACLE", t: "Applied Database Systems", s: "Oracle Academy · 2025", c: "#ffb3cf", r1: "#e5484d", r2: "#fff" },
     { e: "🧠", tag: "ML + AI", t: "Applied Machine Learning & AI", s: "Confederation of Indian Industry", c: "#aef0cf", r1: "#a6d6ff", r2: "#ffe27a" },
@@ -138,13 +209,21 @@
   });
   const cards = $$(".polaroid", board);
   const mode = () => (innerWidth > 1100 ? "row" : innerWidth > 860 ? "grid" : "stack");
-  const POS = { row: [[0, 20], [0.33, 70], [0.66, 0], [1, 60]], grid: [[0.02, 20], [0.98, 70], [0.06, 560], [0.94, 610]] };
-  const rot = [-4, 3, -2.5, 4.5];
+  const ROW = [[0, 20], [0.33, 70], [0.66, 0], [1, 60]], GRID = [[0.02, 20], [0.98, 70]];
+  const rot = [-4, 3, -2.5, 4.5, 3.5, -3, 2.5, -4];
   const layout = () => {
     const m = mode(), W = board.clientWidth;
+    if (m === "row") board.style.height = Math.ceil(cards.length / 4) * 560 + "px";
+    else if (m === "grid") board.style.height = Math.ceil(cards.length / 2) * 540 + 40 + "px";
+    else board.style.height = "";
     cards.forEach((el, i) => {
-      if (m !== "stack") { el.style.left = POS[m][i][0] * (W - el.offsetWidth) + "px"; el.style.top = POS[m][i][1] + "px"; }
-      if (G) G.set(el, { x: 0, y: 0, rotation: rot[i] }); else el.style.rotate = rot[i] + "deg";
+      if (m !== "stack") {
+        const [x, y] = m === "row" ? ROW[i % 4] : GRID[i % 2];
+        const band = m === "row" ? Math.floor(i / 4) * 560 : Math.floor(i / 2) * 540;
+        el.style.left = x * (W - el.offsetWidth) + "px"; el.style.top = y + band + "px";
+      }
+      const r = rot[i % rot.length];
+      if (G) G.set(el, { x: 0, y: 0, rotation: r }); else el.style.rotate = r + "deg";
     });
   };
   layout();
